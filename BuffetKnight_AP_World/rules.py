@@ -19,25 +19,25 @@ def set_all_entrance_rules(world: BKWorld) -> None:
     
     #====== Skills ========
     def skill_bomb(state: CollectionState) -> bool:
-        return state.has("Chilli Bomb", world.player)
+        return state.has("Have_Bomb", world.player)
 
     def skill_heal(state: CollectionState) -> bool:
-        return state.has("Heartful Fruit", world.player)
+        return state.has("Have_Heal", world.player)
 
     def skill_shock(state: CollectionState) -> bool:
-        return state.has("Lemon Shock", world.player)
+        return state.has("Have_Shock", world.player)
     
     def skill_bounce(state: CollectionState) -> bool:
-        return state.has("Bouncy Gum", world.player)
+        return state.has("Have_Bounce", world.player)
     
     def skill_shell(state: CollectionState) -> bool:
-        return state.has("Chitin Shell", world.player)
+        return state.has("Have_Shell", world.player)
 
     def all_skills_base(state: CollectionState) -> bool:
         return skill_bomb(state) and skill_heal(state) and skill_shock(state) and skill_bounce(state) and skill_shell(state)
 
     def all_skill_upgrades(state: CollectionState) -> bool:
-        return state.has_all(("Fruitful Potion", "Molten Potion", "Bubble Gum Potion", "Voltaic Potion", "Oceanic Potion"), world.player)
+        return state.has_all(("Have_Heal_Upgrade", "Have_Bomb_Upgrade", "Have_Bounce_Upgrade", "Have_Shock_Upgrade", "Have_Shell_Upgrade"), world.player)
 
     #====== Game Progression =======
     def all_ingredients_collected(state: CollectionState) -> bool:
@@ -49,11 +49,11 @@ def set_all_entrance_rules(world: BKWorld) -> None:
     #====== Area Access ========
     def can_access_overworld_2(state: CollectionState) -> bool:
         if world.options.hard_mode:
-            return state.has_any(("Chilli Bomb", "Chitin Shell", "Bouncy Gum", "Reaper's Meal Ticket",
+            return state.has_any(("Have_Bomb", "Have_Shell", "Have_Bounce", "Reaper's Meal Ticket",
                                   "Dungeon_2_Access",
                                   ), world.player)
         else:
-            return state.has_any(("Chilli Bomb", "Chitin Shell", "Bouncy Gum", "Reaper's Meal Ticket", ), world.player)
+            return state.has_any(("Have_Bomb", "Have_Shell", "Have_Bounce", "Reaper's Meal Ticket", ), world.player)
 
     def can_access_overworld_3(state: CollectionState) -> bool:
         # Geyser Access to Sky Area
@@ -103,9 +103,9 @@ def set_all_entrance_rules(world: BKWorld) -> None:
     set_rule(world.get_entrance("Castle_Vault_Entrance"), skill_bomb)
     set_rule(world.get_entrance("Hermit_Cave_Entrance"), lambda state: state.has_any(("Stainless Steel Knife", "Ultimaxcalibur(TM)"), world.player))
 
-    set_rule(world.get_entrance("Poison_Cave_Entrance"), lambda state: state.has_all(("Chilli Bomb", "Heartful Fruit"), world.player))
+    set_rule(world.get_entrance("Poison_Cave_Entrance"), lambda state: state.has_all(("Have_Bomb", "Have_Heal"), world.player))
     set_rule(world.get_entrance("Desert_Pit_Entrance"), skill_bomb)
-    set_rule(world.get_entrance("Sky_Nest_Entrance"), lambda state: state.has_all(("Chilli Bomb", "Bouncy Gum"), world.player))
+    set_rule(world.get_entrance("Sky_Nest_Entrance"), lambda state: state.has_all(("Have_Bomb", "Have_Bounce"), world.player))
 
 
     set_rule(world.get_entrance("Swamp_Endgame_Entrance"), swamp_endgame_access)
@@ -119,19 +119,19 @@ def set_all_location_rules(world: BKWorld) -> None:
     
      #====== Skills ========
     def skill_bomb(state: CollectionState) -> bool:
-        return state.has("Chilli Bomb", world.player)
+        return state.has("Have_Bomb", world.player)
 
     def skill_heal(state: CollectionState) -> bool:
-        return state.has("Heartful Fruit", world.player)
+        return state.has("Have_Heal", world.player)
 
     def skill_shock(state: CollectionState) -> bool:
-        return state.has("Lemon Shock", world.player)
+        return state.has("Have_Shock", world.player)
     
     def skill_bounce(state: CollectionState) -> bool:
-        return state.has("Bouncy Gum", world.player)
+        return state.has("Have_Bounce", world.player)
     
     def skill_shell(state: CollectionState) -> bool:
-        return state.has("Chitin Shell", world.player)
+        return state.has("Have_Shell", world.player)
 
     ore_array = ["Mineral Ore 1","Mineral Ore 2","Mineral Ore 3","Mineral Ore 4","Mineral Ore 5","Mineral Ore 6","Mineral Ore 7","Mineral Ore 8","Mineral Ore 9"]
 
@@ -162,25 +162,25 @@ def set_all_location_rules(world: BKWorld) -> None:
     set_rule(world.get_location("Swamp_Potion_Upgrade_4"), lambda state: state.has("Voltaic Essence", world.player))
     set_rule(world.get_location("Swamp_Potion_Upgrade_5"), lambda state: state.has("Ocean Essence", world.player))
 
-    set_rule(world.get_location("Wasteland_Field_1_North"), lambda state: state.has_any(("Witch's Brew", "Bouncy Gum"), world.player))
+    set_rule(world.get_location("Wasteland_Field_1_North"), lambda state: state.has_any(("Witch's Brew", "Have_Bounce"), world.player))
 
     set_rule(world.get_location("Forest_Field_Pond"), skill_shock)
-    set_rule(world.get_location("Forest_Field_Tree"), lambda state: state.has_any(("Chilli Bomb", "Bouncy Gum"), world.player))
+    set_rule(world.get_location("Forest_Field_Tree"), lambda state: state.has_any(("Have_Bomb", "Have_Bounce"), world.player))
 
 
-    set_rule(world.get_location("Desert_Field_Pond"), lambda state: state.has_any(("Chilli Bomb", "Witch's Brew"), world.player))
-    set_rule(world.get_location("Desert_Field_Ledge"), lambda state: state.has_any(("Chilli Bomb", "Bouncy Gum"), world.player))
+    set_rule(world.get_location("Desert_Field_Pond"), lambda state: state.has_any(("Have_Bomb", "Witch's Brew"), world.player))
+    set_rule(world.get_location("Desert_Field_Ledge"), lambda state: state.has_any(("Have_Bomb", "Have_Bounce"), world.player))
     set_rule(world.get_location("Desert_Field_Centre_Buried"), skill_bomb)
 
     set_rule(world.get_location("Desert_Camp_Leader"), lambda state: state.has("Red Juicy Tomato", world.player))
 
-    set_rule(world.get_location("Mountain_Field_1_Tree"), lambda state: state.has_any(("Chilli Bomb", "Bouncy Gum"), world.player))
-    set_rule(world.get_location("Mountain_Field_2_Ledge"), lambda state: state.has_all(("Chilli Bomb", "Bouncy Gum"), world.player))
+    set_rule(world.get_location("Mountain_Field_1_Tree"), lambda state: state.has_any(("Have_Bomb", "Have_Bounce"), world.player))
+    set_rule(world.get_location("Mountain_Field_2_Ledge"), lambda state: state.has_all(("Have_Bomb", "Have_Bounce"), world.player))
 
     set_rule(world.get_location("Sky_Town_Cafe"), lambda state: state.has("Stinky Berry", world.player))
     set_rule(world.get_location("Sky_House"), lambda state: state.has("Bag of Crunchy Chips", world.player))
 
-    set_rule(world.get_location("City_Field_1_Waterfall"), lambda state: state.has_all(("Chilli Bomb", "Chitin Shell"), world.player))
+    set_rule(world.get_location("City_Field_1_Waterfall"), lambda state: state.has_all(("Have_Bomb", "Have_Shell"), world.player))
     set_rule(world.get_location("City_Hermit_Weapon_Upgrade"), blacksmith_ore_9)
 
     set_rule(world.get_location("City_Sewers_Lab"), lambda state: state.has("Witch's Brew", world.player))
@@ -194,21 +194,21 @@ def set_all_location_rules(world: BKWorld) -> None:
     #Advanced Logic
     if world.options.hard_mode:
         set_rule(world.get_location("Beach_Field_Crossroads"), True)
-        set_rule(world.get_location("Fishing_Prize"), lambda state: state.has_any(("Lemon Shock","Dungeon_3_Access"), world.player))
-        set_rule(world.get_location("City_Sewers_North"), lambda state: state.has_any(("Lemon Shock","Dungeon_3_Access"), world.player))
+        set_rule(world.get_location("Fishing_Prize"), lambda state: state.has_any(("Have_Shock","Dungeon_3_Access"), world.player))
+        set_rule(world.get_location("City_Sewers_North"), lambda state: state.has_any(("Have_Shock","Dungeon_3_Access"), world.player))
         
-        set_rule(world.get_location("Forest_Field_Cave"), lambda state: state.has_any(("Chilli Bomb","Dungeon_2_Access"), world.player))
-        set_rule(world.get_location("Forest_Field_Civet"), lambda state: state.has_any(("Chilli Bomb","Dungeon_2_Access"), world.player))
-        set_rule(world.get_location("Forest_Field_Beach"), lambda state: state.has_any(("Chilli Bomb","Dungeon_2_Access"), world.player))
-        set_rule(world.get_location("Town_Cave"), lambda state: state.has_any(("Chilli Bomb","Dungeon_2_Access"), world.player))
-        set_rule(world.get_location("Wasteland_Field_2_South"), lambda state: state.has_any(("Chilli Bomb","Dungeon_2_Access"), world.player))
-        set_rule(world.get_location("Desert_Tunnel"), lambda state: state.has_any(("Chilli Bomb","Dungeon_2_Access"), world.player))
-        set_rule(world.get_entrance("Sea_Clam_Cave_Entrance"), lambda state: state.has_any(("Chitin Shell","Dungeon_5_Access"), world.player))
+        set_rule(world.get_location("Forest_Field_Cave"), lambda state: state.has_any(("Have_Bomb","Dungeon_2_Access"), world.player))
+        set_rule(world.get_location("Forest_Field_Civet"), lambda state: state.has_any(("Have_Bomb","Dungeon_2_Access"), world.player))
+        set_rule(world.get_location("Forest_Field_Beach"), lambda state: state.has_any(("Have_Bomb","Dungeon_2_Access"), world.player))
+        set_rule(world.get_location("Town_Cave"), lambda state: state.has_any(("Have_Bomb","Dungeon_2_Access"), world.player))
+        set_rule(world.get_location("Wasteland_Field_2_South"), lambda state: state.has_any(("Have_Bomb","Dungeon_2_Access"), world.player))
+        set_rule(world.get_location("Desert_Tunnel"), lambda state: state.has_any(("Have_Bomb","Dungeon_2_Access"), world.player))
+        set_rule(world.get_entrance("Sea_Clam_Cave_Entrance"), lambda state: state.has_any(("Have_Shell","Dungeon_5_Access"), world.player))
 
         def mountain_challenge_cave_access(state) -> bool:
             access = False
             treasure = True
-            if state.has_all(("Bubble Gum Potion", "Bouncy Gum"), world.player):
+            if state.has("Have_Bounce_Upgrade", world.player):
                 access = True
                 treasure = True
             if state.has_all(("Ultimaxcalibur(TM)", "Shish-Kebab"), world.player):
@@ -225,10 +225,10 @@ def set_all_location_rules(world: BKWorld) -> None:
         def desert_challenge_cave_access(state) -> bool:
             access = False
             treasure = False
-            if state.has_all(("Chilli Bomb", "Molten Potion"), world.player):
+            if state.has("Have_Bomb_Upgrade", world.player):
                 access = True
                 treasure = True
-            if state.has("Chilli Bomb", world.player): treasure = True
+            if state.has("Have_Bomb", world.player): treasure = True
             if state.has("Dungeon_2_Access", world.player): access = True
             if state.has_all(("Ultimaxcalibur(TM)", "Shish-Kebab"), world.player): access = True
 
@@ -255,8 +255,8 @@ def set_all_location_rules(world: BKWorld) -> None:
         set_rule(world.get_location("Beach_Cave_1"), skill_bomb)
         set_rule(world.get_entrance("Sewer_Den_Entrance"), skill_shock)
         set_rule(world.get_entrance("Sea_Clam_Cave_Entrance"), skill_shell)
-        set_rule(world.get_location("Mountain_Challenge_Cave"), lambda state: state.has_all(("Bubble Gum Potion", "Bouncy Gum"), world.player))
-        set_rule(world.get_location("Desert_Challenge_Cave"), lambda state: state.has_all(("Chilli Bomb", "Molten Potion"), world.player))
+        set_rule(world.get_location("Mountain_Challenge_Cave"), lambda state: state.has("Have_Bounce_Upgrade", world.player))
+        set_rule(world.get_location("Desert_Challenge_Cave"), lambda state: state.has("Have_Bomb_Upgrade", world.player))
 
 
     #Force exclude locations (MISSABLE)
@@ -281,6 +281,18 @@ def set_all_event_rules(world: BKWorld) -> None:
     set_rule(world.get_location("Event_Gastronomancy_Potion_Get"), lambda state: state.has_all(("Demon_Chef_Defeated", "Gastronomancy Essence"), world.player))
     set_rule(world.get_location("Event_Forbidden_Insight_Get"), lambda state: state.has_all(("Relic Fragment 1","Relic Fragment 2","Relic Fragment 3","Relic Fragment 4","Relic Fragment 5"), world.player))
     set_rule(world.get_location("Event_Mysterious_Fried_Chicken_Get"), lambda state: state.has_all(("Ambrosial Herb","Fiery Pepper","Celestial Sugar","M.S.G.","Abyssal Salt"), world.player))
+
+    set_rule(world.get_location("Event_Bomb_Upgrade"), lambda state: state.has_all(("Chilli Bomb", "Molten Potion"), world.player))
+    set_rule(world.get_location("Event_Heal_Upgrade"), lambda state: state.has_all(("Heartful Fruit", "Fruitful Potion"), world.player))
+    set_rule(world.get_location("Event_Bounce_Upgrade"), lambda state: state.has_all(("Bouncy Gum", "Bubble Gum Potion"), world.player))
+    set_rule(world.get_location("Event_Shock_Upgrade"), lambda state: state.has_all(("Lemon Shock", "Voltaic Potion"), world.player))
+    set_rule(world.get_location("Event_Shell_Upgrade"), lambda state: state.has_all(("Chitin Shell", "Oceanic Potion"), world.player))
+
+    set_rule(world.get_location("Event_Bomb"), lambda state: state.has_any(("Chilli Bomb", "Molten Potion"), world.player))
+    set_rule(world.get_location("Event_Heal"), lambda state: state.has_any(("Heartful Fruit", "Fruitful Potion"), world.player))
+    set_rule(world.get_location("Event_Bounce"), lambda state: state.has_any(("Bouncy Gum", "Bubble Gum Potion"), world.player))
+    set_rule(world.get_location("Event_Shock"), lambda state: state.has_any(("Lemon Shock", "Voltaic Potion"), world.player))
+    set_rule(world.get_location("Event_Shell"), lambda state: state.has_any(("Chitin Shell", "Oceanic Potion"), world.player))
 
 def set_completion_condition(world: BKWorld) -> None:
     world.multiworld.completion_condition[world.player] = lambda state: state.has("Endgame_Reached", world.player)

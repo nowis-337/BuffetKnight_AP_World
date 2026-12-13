@@ -147,7 +147,7 @@ LOCATION_NAME_TO_ID = {
     "Factory_Dungeon_3_Mimic": 96,
     "Factory_Dungeon_4_Generator": 97,
     "Factory_Dungeon_5_Upper_Floor": 98,
-    "Factory_Dungeon_6_Vent": 127,
+    "Factory_Dungeon_6_Vent": 128,
     "Factory_Dungeon_Ability": 99,
     "Factory_Dungeon_Ingredient": 100,
 
@@ -359,3 +359,16 @@ def create_events(world: BKWorld) -> None:
     world.get_region("Dungeon_Factory").add_event("Event_Dungeon_4_Access", "Dungeon_4_Access", location_type = BKLocation, item_type = items.BKItem)
     world.get_region("Dungeon_Ocean").add_event("Event_Dungeon_5_Access", "Dungeon_5_Access", location_type = BKLocation, item_type = items.BKItem)
 
+
+
+    world.get_region("Overworld_1").add_event("Event_Bomb", "Have_Bomb", location_type = BKLocation, item_type = items.BKItem)
+    world.get_region("Overworld_1").add_event("Event_Heal", "Have_Heal", location_type = BKLocation, item_type = items.BKItem)
+    world.get_region("Overworld_1").add_event("Event_Bounce", "Have_Bounce", location_type = BKLocation, item_type = items.BKItem)
+    world.get_region("Overworld_1").add_event("Event_Shock", "Have_Shock", location_type = BKLocation, item_type = items.BKItem)
+    world.get_region("Overworld_1").add_event("Event_Shell", "Have_Shell", location_type = BKLocation, item_type = items.BKItem)
+
+    world.get_region("Overworld_1").add_event("Event_Bomb_Upgrade", "Have_Bomb_Upgrade", location_type = BKLocation, item_type = items.BKItem)
+    world.get_region("Overworld_1").add_event("Event_Heal_Upgrade", "Have_Heal_Upgrade", location_type = BKLocation, item_type = items.BKItem)
+    world.get_region("Overworld_1").add_event("Event_Bounce_Upgrade", "Have_Bounce_Upgrade", location_type = BKLocation, item_type = items.BKItem)
+    world.get_region("Overworld_1").add_event("Event_Shock_Upgrade", "Have_Shock_Upgrade", location_type = BKLocation, item_type = items.BKItem)
+    world.get_region("Overworld_1").add_event("Event_Shell_Upgrade", "Have_Shell_Upgrade", location_type = BKLocation, item_type = items.BKItem)
